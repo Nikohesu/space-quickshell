@@ -3,3 +3,4 @@ singleton Battery 1.0 Battery.qml
 
 singleton Global 1.0 Global.qml
 singleton Styles 1.0 Styles.qml
+singleton Network 1.0 Network.qml

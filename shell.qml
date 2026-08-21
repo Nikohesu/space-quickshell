@@ -7,4 +7,6 @@ Scope {
     Bar {}
     PvPanel {}
     BatteryPanel {}
+    ArchPanel {}
+    BatteryWindow {}
 }

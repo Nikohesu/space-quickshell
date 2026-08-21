@@ -14,7 +14,7 @@ Scope {
 
   PanelWindow {
       required property var modelDatav
-      implicitHeight : 40
+      implicitHeight : 45
       anchors {
         top : true
         right: true
@@ -23,171 +23,78 @@ Scope {
       color : "transparent"
 
       Rectangle {
-        id : "bar"
+        id : bar
         color: Styles.primaryColor
         anchors.fill : parent
         anchors.margins : 4
         radius : 6
         border.width : 2
-        border.color : Styles.borderColorDark  
-      
-        RowLayout {
-          implicitHeight : parent.height * 0.7
-          implicitWidth : parent.width
-          anchors.centerIn : parent
-          
-          // Modulo de la izquierda
-          Rectangle {
-            id : "sect1"
-            Layout.minimumWidth : 20
-            Layout.fillHeight : true
-            Layout.alignment: Qt.AlignLeft
-            Layout.leftMargin : 8
-            Layout.rightMargin : 8
-            implicitWidth : row1.implicitWidth +10
-            border.width: 1
-            border.color : Styles.borderColorLight
-            radius : 6
-            color: Styles.secondaryColor
+        border.color : Styles.borderColorDark
 
-            RowLayout {
-              id : "row1"
-              anchors.centerIn : parent
-              Wtime {
+      // Ya NO es un RowLayout, es un Item/contenedor simple.
+      // Cada sección se ancla directo al "bar", así son independientes entre sí.
 
-              }
-            }
+      // Modulo de la izquierda
+        Rectangle {
+          id : sect1
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.leftMargin : 8
+          height : parent.height * 0.75
+          implicitWidth : row1.implicitWidth + 40
+          border.width: 1
+          border.color : Styles.borderColorLight
+          radius : 6
+          color: Styles.secondaryColor
 
-
-          
-
-
-          }
-
-      // Modulo central
-          Rectangle {
-            id : "sect2"
-            Layout.minimumWidth : 20
-            Layout.fillHeight : true
-            Layout.alignment: Qt.AlignCenter
-            Layout.leftMargin : 8
-            Layout.rightMargin : 8
-            implicitWidth : row2.implicitWidth +10
-            border.width: 1
-            border.color : Styles.borderColorLight
-            radius : 6
-            color: Styles.secondaryColor
-
-            RowLayout {
-              id :"row2"
-              anchors.centerIn : parent
-            }
-
-          }
-
-        // Modulo de la derecha
-          Rectangle{
-            id : "sect3"
-            Layout.minimumWidth : 20
-            Layout.fillHeight : true
-            Layout.alignment: Qt.AlignRight
-            Layout.leftMargin : 8
-            Layout.rightMargin : 8
-            implicitWidth : row3.implicitWidth +10
-            border.width: 1
-            border.color : Styles.borderColorLight
-            radius : 6
-            color: Styles.secondaryColor
-
-            RowLayout {
-              id : "row3"
-              anchors.centerIn : parent
-              Wbattery {
-            
-          }
-
-            }
-
-
+          RowLayout {
+            id : row1
+            anchors.centerIn : parent
+            Wtime {}
           }
         }
 
-
-        
-      }
-
-      /*
-      property var panelHeight : 0
-      property var panelWidth : 0
-    
-
-      screen: modelData
-
-      color: '#f60a70' 
-
-      anchors {
-        top: true
-        left: true
-        right: true
-      }
-
-      implicitHeight: 30
-      //aqui voy a poner el reloj
-      
-      Rectangle {
-        anchors.left : parent.left
-        anchors.verticalCenter : parent.verticalCenter
-        implicitHeight: sect1.implicitHeight + 10
-        implicitWidth : sect1.implicitWidth + 25
-        radius : 15
-        anchors.leftMargin : 5
-        color: '#ffffff'  
-          RowLayout {
-            id : sect1
-            anchors.centerIn : parent
-  
-            WtReloj {
-            
-          }
-      }
-      }
-      //aqui el panel de los escritorios
-      Rectangle {
-        anchors.centerIn : parent
-        anchors.verticalCenter : parent.verticalCenter
-        implicitHeight: sect2.implicitHeight + 10
-        implicitWidth : sect2.implicitWidth + 25
-        radius : 15
-        color: '#ffffff' 
-        RowLayout {
+        // Modulo central
+        Rectangle {
           id : sect2
-          anchors.centerIn : parent
-          Ejactive {
+          anchors.centerIn: parent
+          height : parent.height * 0.75
+          implicitWidth : row2.implicitWidth + 40
+          border.width: 1
+          border.color : Styles.borderColorLight
+          radius : 6
+          color: Styles.secondaryColor
 
+          RowLayout {
+            id : row2
+            anchors.centerIn : parent
+            Wnetwork {
+              
+            }
           }
+        }
 
-      }
-      }
-
-      //reproductores, bateria, bluethoot, wifi
-      Rectangle {
-        anchors.right : parent.right
-        anchors.verticalCenter : parent.verticalCenter
-        implicitHeight: sect3.implicitHeight + 10
-        implicitWidth : sect3.implicitWidth + 25
-        radius : 15
-        color: '#ffffff' 
-        RowLayout{
+        // Modulo de la derecha
+        Rectangle {
           id : sect3
-          anchors.centerIn : parent
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.rightMargin : 8
+          height : parent.height * 0.75
+          implicitWidth : row3.implicitWidth * 1.3
+          border.width: 1
+          border.color : Styles.borderColorLight
+          radius : 6
+          color: Styles.secondaryColor
 
-          Wbattery {
-            
+          RowLayout {
+            id : row3
+            anchors.centerIn : parent
+            spacing : -10
+            Wbattery {}
+            Warch {}
           }
-
+        }
       }
-      }*/
-
-      
-}
+  }
 }

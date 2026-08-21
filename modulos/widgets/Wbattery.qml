@@ -13,7 +13,8 @@ Rectangle {
         anchors.fill : parent
         hoverEnabled : true 
         onEntered : Global.batteryPanelStade = true
-        onExited : Global.batteryPanelStade = false
+        
+        //onExited : Global.batteryPanelStade = false
     }
 
     RowLayout {
