@@ -5,8 +5,5 @@ import Quickshell
 
 Scope {
     Bar {}
-    PvPanel {}
-    BatteryPanel {}
-    ArchPanel {}
-    BatteryWindow {}
+
 }

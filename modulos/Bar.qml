@@ -71,6 +71,12 @@ Scope {
             Wnetwork {
               
             }
+            Wtem {
+
+            }
+            Wcpu{}
+            Gpu{}
+            Wram{}
           }
         }
 
