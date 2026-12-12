@@ -5,14 +5,14 @@ import "../procesos"
 
 Rectangle {
     id: root
-    implicitWidth: fila.implicitWidth + 16
+    implicitWidth: fila.implicitWidth 
     implicitHeight: fila.implicitHeight + 8
     color : "transparent"
 
     MouseArea {
         anchors.fill : parent
-        hoverEnabled: true
-        onEntered : Global.archPanelStade = !Global.archPanelStade      
+        onClicked : Global.archPanelStade = !Global.archPanelStade
+        
     }
 
     RowLayout {

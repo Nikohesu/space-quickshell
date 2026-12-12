@@ -50,10 +50,10 @@ Item {
 
     Rectangle {
         id: pill
-        implicitWidth: row.implicitWidth + 16
+        implicitWidth: row.implicitWidth
         implicitHeight: 28
         radius: height / 2
-        color: Theme.surfaceColor
+        color: "transparent"
 
         RowLayout {
             id: row

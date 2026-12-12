@@ -1,9 +1,13 @@
-import "modulos"
-import "modulos/procesos"
-import "modulos/panels"
 import Quickshell
+import "componentes"
+import "procesos"
 
 Scope {
-    Bar {}
+    Bar {
 
+    }
+    PanelContents {
+    
+    }
+    
 }

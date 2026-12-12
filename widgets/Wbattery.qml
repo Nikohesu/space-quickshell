@@ -5,22 +5,20 @@ import "../procesos"
 
 Rectangle {
     id: root
-    implicitWidth: fila.implicitWidth + 16
-    implicitHeight: fila.implicitHeight + 8
+    implicitWidth: fila.implicitWidth 
+    implicitHeight: fila.implicitHeight +8
     color : "transparent"
 
     MouseArea {
         anchors.fill : parent
-        hoverEnabled : true 
-        onEntered : Global.batteryPanelStade = true
+        onClicked : Global.batteryPanelStade = !Global.batteryPanelStade 
         
-        //onExited : Global.batteryPanelStade = false
     }
 
     RowLayout {
         id: fila
         anchors.centerIn: parent
-        spacing: 6
+        
 
         Text {
             id: icono

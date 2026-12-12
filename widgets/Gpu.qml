@@ -1,4 +1,4 @@
-// Temperature.qml
+// Gpu.qml
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -7,21 +7,23 @@ import Quickshell.Io
 Item {
     id: root
 
-    property string thermalZone: "/sys/class/thermal/thermal_zone0/temp"
-    property int temperature: 0
-    property int pollInterval: 3000
+    // AMD (amdgpu): /sys/class/drm/card0/device/gpu_busy_percent
+    // Para NVIDIA o Intel, revisa las notas del manual (requieren Process en vez de FileView)
+    property string gpuBusyPath: "/sys/class/drm/card0/device/gpu_busy_percent"
+    property int pollInterval: 2000
+    property real usage: 0
 
     implicitWidth: pill.implicitWidth
     implicitHeight: pill.implicitHeight
 
     FileView {
-        id: tempFile
-        path: root.thermalZone
+        id: gpuFile
+        path: root.gpuBusyPath
 
         onLoaded: {
             const raw = parseInt(text().trim())
             if (!isNaN(raw)) {
-                root.temperature = Math.round(raw / 1000)
+                root.usage = raw
             }
         }
     }
@@ -31,7 +33,7 @@ Item {
         running: true
         repeat: true
         triggeredOnStart: true
-        onTriggered: tempFile.reload()
+        onTriggered: gpuFile.reload()
     }
 
     Rectangle {
@@ -39,7 +41,7 @@ Item {
         implicitWidth: row.implicitWidth + 16
         implicitHeight: 28
         radius: height / 2
-        color: Theme.surfaceColor
+        color: "transparent"
 
         RowLayout {
             id: row
@@ -47,15 +49,15 @@ Item {
             spacing: 4
 
             Text {
-                text: "\ue1ff" // device_thermostat (Material Symbols)
+                text: "\ue333" // gpu (Material Symbols)
                 font.family: "Material Symbols Rounded"
                 font.pixelSize: 16
-                color: root.temperature >= 80 ? Theme.dangerColor : Theme.textColor
+                color: root.usage >= 90 ? Theme.dangerColor : Theme.textColor
             }
 
             Text {
-                text: root.temperature + "°C"
-                color: root.temperature >= 80 ? Theme.dangerColor : Theme.textColor
+                text: root.usage + "%"
+                color: root.usage >= 90 ? Theme.dangerColor : Theme.textColor
                 font.pixelSize: 13
             }
         }
